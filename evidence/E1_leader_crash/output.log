@@ -1,0 +1,12 @@
+[步骤 1] 启动 5 节点集群
+  首个 Leader = node0，term = 1
+[步骤 2] 向 Leader 写入 200 条并逐条等待确认
+  写入完成，耗时 4.809 s，吞吐 42 ops/s
+[步骤 3] kill -9 Leader（node0）
+  新 Leader = node2，term = 2
+  重新选举耗时 = 0.368 s
+[步骤 4] 在新 Leader 上回读已确认的 200 条写入
+  回读成功 200/200，丢失 0 条
+[步骤 5] 重启崩溃节点，检查日志追平
+  node0 恢复后 commit_index=202, last_log_index=202, 角色=follower
+[判定] 选举 0.368s < 3s？是；已确认写入 200/200 可读？是 -> PASS

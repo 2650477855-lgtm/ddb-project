@@ -1,0 +1,63 @@
+[
+  {
+    "exp": "E1",
+    "seed": 20261026,
+    "n": 5,
+    "writes": 200,
+    "election_time_s": 0.368,
+    "write_throughput": 41.6,
+    "lost_writes": 0,
+    "revived_commit_index": 202,
+    "verdict": "PASS",
+    "criterion": "选举 < 3s 且 200/200 条已确认写入可读"
+  },
+  {
+    "exp": "E2",
+    "seed": 20261026,
+    "n": 5,
+    "majority_leader": 0,
+    "minority_rejected": true,
+    "values_after_heal": {
+      "0": "majority",
+      "1": "majority",
+      "2": "majority",
+      "3": "majority",
+      "4": "majority"
+    },
+    "converged": true,
+    "net_dropped": 57,
+    "verdict": "PASS",
+    "criterion": "少数派写请求被拒绝 且 恢复后 5 节点取值一致为 majority"
+  },
+  {
+    "exp": "E3",
+    "seed": 20261026,
+    "writes": 600,
+    "no_snapshot": {
+      "label": "A 不压缩",
+      "threshold": 1000000000,
+      "leader_base_index": 0,
+      "log_entries_in_memory": 702,
+      "commit_index": 702,
+      "lag_entries": 101,
+      "recover_seconds": 0.891,
+      "follower_base_index": 0,
+      "integrity_ok": true
+    },
+    "snapshot": {
+      "label": "B 压缩",
+      "threshold": 100,
+      "leader_base_index": 700,
+      "log_entries_in_memory": 1,
+      "commit_index": 701,
+      "lag_entries": 101,
+      "recover_seconds": 0.255,
+      "follower_base_index": 700,
+      "integrity_ok": true
+    },
+    "log_ratio": 0.001,
+    "recover_speedup": 3.49,
+    "verdict": "PASS",
+    "criterion": "压缩后内存日志条数显著下降 且 两轮复活节点数据完整"
+  }
+]

@@ -1,0 +1,13 @@
+test_concurrent_history_is_linearizable (test_raft.TestBasic.test_concurrent_history_is_linearizable) ... ok
+test_kv_basic (test_raft.TestBasic.test_kv_basic) ... ok
+test_single_leader (test_raft.TestBasic.test_single_leader) ... ok
+test_accepts_valid_history (test_raft.TestChecker.test_accepts_valid_history) ... ok
+test_detects_violation (test_raft.TestChecker.test_detects_violation) ... ok
+test_leader_crash_no_data_loss (test_raft.TestFault.test_leader_crash_no_data_loss) ... ok
+test_partition_minority_rejects (test_raft.TestFault.test_partition_minority_rejects) ... ok
+test_restart_recovers_log (test_raft.TestFault.test_restart_recovers_log) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.183s
+
+OK

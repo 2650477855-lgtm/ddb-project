@@ -1,0 +1,12 @@
+[步骤 1] 启动 5 节点集群
+  初始 Leader = node0，写入 p=before 已确认
+[步骤 2] 注入分区：{0,1,2} | {3,4}
+  多数派 Leader = node0，term = 1
+[步骤 3] 向多数派写入 p=majority
+  多数派写入成功
+[步骤 4] 向少数派发写请求（期望被拒绝）
+  少数派拒绝写入：NotLeader（node 3 is candidate）
+  少数派 leader 是否已退位：是
+[步骤 5] 恢复网络，等待收敛
+  各节点 p 的取值: {0: 'majority', 1: 'majority', 2: 'majority', 3: 'majority', 4: 'majority'}
+[判定] 少数派拒绝写入？是；恢复后收敛？是 -> PASS
